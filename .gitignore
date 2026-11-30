@@ -3,7 +3,8 @@ __pycache__/
 *.py[cod]
 
 # Виртуальные окружения
-env/
+.env
+.env/
 venv/
 .venv/
 
@@ -11,5 +12,4 @@ venv/
 .idea/
 
 # Куки и временные файлы загрузчика
-cookies.txt
-*.cookies.txt
+youtube_dl/cookies.txt
