@@ -2,14 +2,20 @@
 __pycache__/
 *.py[cod]
 
-# Виртуальные окружения
+# Переменные окружения и секреты
 .env
-.env/
+.env.*
+
+# Виртуальные окружения
+env/
 venv/
 .venv/
 
-# IDE (PyCharm / IntelliJ)
+# IDE (PyCharm / IntelliJ / VS Code)
 .idea/
+.vscode/
 
 # Куки и временные файлы загрузчика
 youtube_dl/cookies.txt
+cookies.txt
+*.cookies.txt
