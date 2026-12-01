@@ -16,6 +16,4 @@ venv/
 .vscode/
 
 # Куки и временные файлы загрузчика
-youtube_dl/cookies.txt
-cookies.txt
 *.cookies.txt
