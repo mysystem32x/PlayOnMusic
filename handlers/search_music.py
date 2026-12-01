@@ -27,12 +27,6 @@ async def search_music_handler(msg: Message):
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         info = ydl.extract_info(f"ytsearch1:{msg.text}", download=True)
 
-
-
-    with open('m.txt', 'w', encoding='utf-8') as f:
-        f.write(info)
-
-
     audio_path = info["entries"][0]["requested_downloads"][0]["filepath"]
 
     await msg.answer_audio(FSInputFile(audio_path))
