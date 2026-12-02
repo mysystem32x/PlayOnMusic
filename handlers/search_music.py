@@ -17,15 +17,19 @@ ydl_opts = {
     'postprocessors': [{  # Extract audio using ffmpeg
     'key': 'FFmpegExtractAudio',
         'preferredcodec': 'm4a',
-        }]
+
+        }],
+    'extract_flat': True,      
+    'quiet': True,            
+    'no_warnings': True,       
+    'ignoreerrors': True,      
     }
+
 
 
 req_song = []
 
 # builder buttons
-
-
 
 def builder_buttons_songs(
     songs: list[str],
@@ -39,39 +43,43 @@ def builder_buttons_songs(
 
 @search_music_yt.message()
 async def search_music_handler(msg: Message):
+    
+    del req_song[:10]
+
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         info = ydl.extract_info(
             f"ytsearch10:{msg.text}",
             download=False
         )
+    
 
     songs = info["entries"]
 
-    req_song.clear()
-    req_song.extend(songs)
+    for song in songs:
+        req_song.append(song.get('url'))
 
+
+    print(f"Количество найденных треков: {len(songs)}\nСсылки: {req_song}")
     await msg.answer(
         "Выберите трек",
         reply_markup=builder_buttons_songs(
             [song["title"] for song in songs]
         )
     )
+
 @search_music_yt.callback_query(lambda c: c.data.startswith("song_"))
 async def callback_song_button(call: CallbackQuery):
     song_index = int(call.data.split("_")[1])
 
-    songs = req_song[song_index]
-
+    song_url = req_song[song_index]
+    print(f"Выбран трек: {song_url}")
     
     with yt_dlp.YoutubeDL(ydl_opts) as ydl: 
-        info = ydl.extract_info(songs['webpage_url'], download=True)
         
-        song_title = req_song[song_index]['title']
-        print(f"Downloading {song_title}...")
-
+        info = ydl.extract_info(song_url, download=True)
+        
         song_file_path = info["requested_downloads"][0]["filepath"]
-        await call.message.answer_audio(audio=FSInputFile(song_file_path), caption=f"Вот ваш трек: {song_title}")
-
+        await call.message.answer_audio(audio=FSInputFile(song_file_path))
 
         # Удаляем файл после отправки
         os.remove(song_file_path)
