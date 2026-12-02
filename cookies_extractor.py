@@ -8,6 +8,3 @@ opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cookie_j
 opener.open('https://youtube.com')
 
 cookie_jar.save(ignore_discard=True, ignore_expires=True)
-
-with open('youtube_dl/cookies.txt', 'r', encoding='utf-8') as f:
-    print(f.read())
